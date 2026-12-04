@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAMA CONFECTIONERY | COIN – उधार लिमिट मैनेजमेंट ऐप</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-inner text-slate-900 font-extrabold text-lg">
+          <i data-lucide="coins" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">SHAMA CONFECTIONERY</h1>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 font-semibold">COIN • उधार लिमिट</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-snug">Near New Lyf Hospital, Village Segra Chirawak, Gulaothi, Bulandshahr</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- App Switcher: Shopkeeper vs Customer -->
+        <div class="inline-flex rounded-lg bg-slate-800 p-1 border border-slate-700">
+          <button id="modeShopkeeperBtn" data-app-mode="shopkeeper" class="app-mode-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-500 text-slate-950 transition cursor-pointer">
+            <i data-lucide="store" class="w-3.5 h-3.5"></i>
+            <span>Shopkeeper App</span>
+          </button>
+          <button id="modeCustomerBtn" data-app-mode="customer" class="app-mode-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+            <span>Customer App</span>
+          </button>
+        </div>
+
+        <button id="btnAddCustomerTop" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg transition cursor-pointer">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>New Customer</span>
+        </button>
+        <button id="btnOpenSettings" title="Login &amp; Cloud Database Settings" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Database / PIN</span>
+        </button>
+        <button id="btnResetDemo" title="Reset Demo Data" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs (Shopkeeper) -->
+    <nav id="shopkeeperNav" class="bg-slate-800/80 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto no-scrollbar gap-1 sm:gap-2">
+        <button data-tab="customers" class="nav-tab flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-amber-400 text-amber-400 whitespace-nowrap cursor-pointer">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Customers &amp; Limits</span>
+        </button>
+        <button data-tab="ledger" class="nav-tab flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap cursor-pointer">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Customer Ledger</span>
+        </button>
+        <button data-tab="reminders" class="nav-tab flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap cursor-pointer">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span>Payment Reminders</span>
+          <span id="reminderBadge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white">0</span>
+        </button>
+        <button data-tab="reports" class="nav-tab flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap cursor-pointer">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Coins &amp; Reports</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <div id="shopkeeperAppWrapper" class="space-y-5">
+
+    <!-- Formula Banner + Global KPIs -->
+    <section id="kpiSection" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+          <span>Total Credit Limit</span>
+          <i data-lucide="shield-check" class="w-4 h-4 text-indigo-500"></i>
+        </div>
+        <div id="kpiTotalLimit" class="text-lg sm:text-2xl font-bold text-slate-900 tabular-nums">₹0</div>
+        <p id="kpiCustomerCount" class="text-xs text-slate-500 mt-1">0 Customers</p>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+          <span>Outstanding Balance (उधार)</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-500"></i>
+        </div>
+        <div id="kpiOutstanding" class="text-lg sm:text-2xl font-bold text-rose-600 tabular-nums">₹0</div>
+        <p id="kpiUtilization" class="text-xs text-slate-500 mt-1">0% limit used</p>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+          <span>Available Limit</span>
+          <i data-lucide="wallet" class="w-4 h-4 text-emerald-500"></i>
+        </div>
+        <div id="kpiAvailable" class="text-lg sm:text-2xl font-bold text-emerald-600 tabular-nums">₹0</div>
+        <p class="text-[11px] text-slate-400 mt-1">Total − Outstanding</p>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+          <span>Coins &amp; Overdue</span>
+          <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiCoins" class="text-lg sm:text-2xl font-bold text-amber-600 tabular-nums">0</span>
+          <span class="text-xs text-slate-500">Coins</span>
+        </div>
+        <p id="kpiOverdueCount" class="text-xs text-rose-600 font-medium mt-1">0 Overdue</p>
+      </div>
+    </section>
+
+    <!-- VIEW 1: CUSTOMERS & LIMITS -->
+    <section id="view-customers" class="tab-view space-y-4 animate-fade-in">
+      <!-- Search and Status Filter -->
+      <div class="bg-white rounded-xl p-3 sm:p-4 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="text" placeholder="Customer naam ya phone number search karein..." class="w-full pl-9 pr-4 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-status="ALL" class="status-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer">All</button>
+          <button data-status="Active" class="status-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Active</button>
+          <button data-status="Near Limit" class="status-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Near Limit</button>
+          <button data-status="Over Limit" class="status-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Over Limit</button>
+          <button data-status="Blocked" class="status-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Blocked</button>
+        </div>
+      </div>
+
+      <!-- Customer Cards Grid -->
+      <div id="customerGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 2: CUSTOMER LEDGER -->
+    <section id="view-ledger" class="tab-view hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 flex-1 min-w-0">
+          <label for="ledgerCustomerSelect" class="text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap">Customer Chunein:</label>
+          <select id="ledgerCustomerSelect" class="w-full min-w-0 sm:max-w-sm px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnLedgerEditCustomer" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition cursor-pointer">
+            <i data-lucide="pencil" class="w-4 h-4"></i>
+            <span>Edit</span>
+          </button>
+          <button id="btnLedgerGiveUdhaar" class="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>उधार दें</span>
+          </button>
+          <button id="btnLedgerTakePayment" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Payment लें</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected Customer Summary Card -->
+      <div id="ledgerSummaryCard" class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm"></div>
+
+      <!-- Ledger Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Transaction Ledger (खाता बही)</h3>
+          <span id="ledgerTxCount" class="text-xs text-slate-500">0 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="px-4 py-3 font-semibold">Date</th>
+                <th class="px-4 py-3 font-semibold">Type &amp; Note</th>
+                <th class="px-4 py-3 font-semibold text-right">उधार (+)</th>
+                <th class="px-4 py-3 font-semibold text-right">Payment (−)</th>
+                <th class="px-4 py-3 font-semibold text-right">Balance</th>
+                <th class="px-4 py-3 font-semibold text-right">Coins</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PAYMENT REMINDERS -->
+    <section id="view-reminders" class="tab-view hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Payment Reminders (बकाया रिमाइंडर)</h2>
+          <p class="text-xs text-slate-500">Overdue aur upcoming payments ke liye message copy karein ya turant payment record karein.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 font-semibold">Overdue</span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-semibold">Due Soon (≤ 3 days)</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">Upcoming</span>
+        </div>
+      </div>
+
+      <div id="remindersList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- VIEW 4: COINS & REPORTS -->
+    <section id="view-reports" class="tab-view hidden space-y-5 animate-fade-in">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Coins Rewards &amp; Business Reports</h2>
+          <p class="text-xs text-slate-500">Har ₹100 timely payment par customer ko 1 COIN milta hai (1 Coin = ₹1 reward value).</p>
+        </div>
+        <button id="btnExportCsv" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Export CSV Report</span>
+        </button>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Customer Credit Utilization (Top Customers)</h3>
+          <div class="relative h-72">
+            <canvas id="utilizationChart"></canvas>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Customer Status Breakdown</h3>
+          <div class="relative h-72">
+            <canvas id="statusChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coins Leaderboard & Redeem -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Customer Coins &amp; Credit Summary</h3>
+          <span class="text-xs text-amber-600 font-semibold">1 Coin = ₹1 Discount</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="px-4 py-3 font-semibold">Customer</th>
+                <th class="px-4 py-3 font-semibold">Status</th>
+                <th class="px-4 py-3 font-semibold text-right">Total Limit</th>
+                <th class="px-4 py-3 font-semibold text-right">Outstanding</th>
+                <th class="px-4 py-3 font-semibold text-right">Available Limit</th>
+                <th class="px-4 py-3 font-semibold text-right">Coins</th>
+                <th class="px-4 py-3 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    </div> <!-- end #shopkeeperAppWrapper -->
+
+    <!-- CUSTOMER APP VIEW -->
+    <div id="customerAppWrapper" class="hidden space-y-5 animate-fade-in">
+      <!-- Customer Login Screen -->
+      <div id="custLoginCard" class="max-w-md mx-auto bg-white rounded-2xl p-6 border border-slate-200 shadow-md space-y-4">
+        <div class="text-center space-y-1">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
+            <i data-lucide="user-check" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900">SHAMA CONFECTIONERY</h2>
+          <p class="text-xs text-slate-500">Apna Mobile Number aur PIN daal kar apna COIN Wallet kholein</p>
+        </div>
+        <form id="custLoginForm" class="space-y-3">
+          <div>
+            <label for="custLoginPhone" class="block text-xs font-semibold text-slate-700 mb-1">Registered Mobile Number *</label>
+            <input id="custLoginPhone" type="tel" required placeholder="e.g., 9876543210" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="custLoginPin" class="block text-xs font-semibold text-slate-700 mb-1">Login PIN (Default: 0000) *</label>
+            <input id="custLoginPin" type="password" inputmode="numeric" required placeholder="0000" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer">
+            Login to My COIN Wallet
+          </button>
+        </form>
+        <div id="custDemoSwitchBox" class="pt-3 border-t border-slate-100">
+          <label for="customerAppSelect" class="block text-[11px] text-slate-500 mb-1">Shopkeeper Quick Preview (Test Customer):</label>
+          <select id="customerAppSelect" class="w-full px-3 py-2 text-xs rounded-lg bg-slate-50 text-slate-800 border border-slate-200"></select>
+        </div>
+      </div>
+
+      <!-- Logged-in Customer Content -->
+      <div id="custLoggedInContent" class="hidden space-y-5">
+      <!-- Customer Header -->
+      <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950">CUSTOMER APP</span>
+            <h2 class="text-base sm:text-lg font-bold">SHAMA CONFECTIONERY • COIN Wallet</h2>
+          </div>
+          <p class="text-xs text-slate-300 mt-1">Aapki Credit Limit hi aapke Shopping COINs hain (1 COIN = ₹1). Shopping par Coins kam honge aur Payment par Coins wapas add honge.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnCustRefresh" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync
+          </button>
+          <button id="btnCustLogout" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Customer Credit & Coin Wallet Overview -->
+      <div id="custAppOverviewCard" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4"></div>
+
+      <!-- Customer Shopping with Coins Card (Only Shopkeeper can record Payments) -->
+      <div class="max-w-xl">
+        <!-- Card 1: Shopping with Coins -->
+        <div class="bg-gradient-to-br from-amber-50 to-white rounded-2xl p-5 border border-amber-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Coins se Shopping Karein</h3>
+                <p class="text-[11px] text-amber-800 font-medium">1 COIN = ₹1 Shopping Value</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500">Available Coins</div>
+              <div id="custAppCoinBalance" class="text-lg font-extrabold text-amber-600 tabular-nums">0</div>
+            </div>
+          </div>
+
+          <form id="custCoinShopForm" class="space-y-3 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="custShopAmount" class="block text-xs font-semibold text-slate-700 mb-1">Shopping Amount (Coins / ₹) *</label>
+                <input id="custShopAmount" type="number" min="1" step="1" required placeholder="e.g., 1500" class="w-full px-3 py-2 text-sm border border-amber-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="custShopNote" class="block text-xs font-semibold text-slate-700 mb-1">Saman / Bill Note</label>
+                <input id="custShopNote" type="text" placeholder="e.g., Grocery &amp; Ration" class="w-full px-3 py-2 text-sm border border-amber-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white border border-amber-200/80 text-xs space-y-1">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Coins Spend Honge:</span>
+                <span id="custShopCoinsUsed" class="font-bold text-rose-600 tabular-nums">0 Coins</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Remaining Available Coins:</span>
+                <span id="custShopNewCoins" class="font-bold text-emerald-600 tabular-nums">0 Coins</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">New Outstanding Balance:</span>
+                <span id="custShopNewOut" class="font-bold text-slate-900 tabular-nums">₹0</span>
+              </div>
+            </div>
+
+            <button id="btnCustShopSubmit" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition cursor-pointer disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed">
+              Coins se Shopping Confirm Karein
+            </button>
+          </form>
+        </div>
+
+        <p class="text-[11px] text-slate-500 mt-3 px-1">Note: Payment aapke Shopkeeper (SHAMA CONFECTIONERY) dwara record karne ke baad aapke Coins apne aap add ho jayenge.</p>
+      </div>
+
+      <!-- Customer Own Ledger -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-800">Mera Transaction History (My Khata)</h3>
+          <span id="custAppTxCount" class="text-xs text-slate-500">0 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="px-4 py-3 font-semibold">Date</th>
+                <th class="px-4 py-3 font-semibold">Details</th>
+                <th class="px-4 py-3 font-semibold text-right">उधार (+)</th>
+                <th class="px-4 py-3 font-semibold text-right">Payment (−)</th>
+                <th class="px-4 py-3 font-semibold text-right">Balance</th>
+                <th class="px-4 py-3 font-semibold text-right">Coins</th>
+              </tr>
+            </thead>
+            <tbody id="custAppLedgerBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+      </div> <!-- end #custLoggedInContent -->
+    </div>
+  </main>
+
+  <!-- MODAL: ADD / EDIT CUSTOMER -->
+  <div id="customerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="customerModalTitle" class="text-base font-bold text-slate-900">New Customer Add Karein</h3>
+        <button data-close-modal="customerModal" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="customerForm" class="space-y-3">
+        <input type="hidden" id="editCustomerId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Customer Name *</label>
+          <input id="custName" type="text" required placeholder="e.g., Ramesh Kirana Store" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+            <input id="custPhone" type="tel" required placeholder="9876543210" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Total Credit Limit (₹) *</label>
+            <input id="custLimit" type="number" min="0" step="100" required placeholder="25000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div id="openingBalanceGroup">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Udhaar (₹)</label>
+            <input id="custOpening" type="number" min="0" step="10" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Due Date</label>
+            <input id="custDueDate" type="date" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Customer Login PIN</label>
+            <input id="custPin" type="text" maxlength="6" placeholder="0000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-4">
+            <input id="custBlocked" type="checkbox" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+            <span>Block Customer</span>
+          </label>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <button type="button" id="btnDeleteCustomer" class="hidden px-3 py-2 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg cursor-pointer">Delete Customer</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" data-close-modal="customerModal" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold text-slate-950 bg-amber-500 hover:bg-amber-400 rounded-lg cursor-pointer">Save Customer</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TRANSACTION (UDHAAR / PAYMENT) -->
+  <div id="txModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="txModalTitle" class="text-base font-bold text-slate-900">Transaction Record Karein</h3>
+        <button data-close-modal="txModal" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="txForm" class="space-y-3">
+        <input type="hidden" id="txCustomerId" />
+        <input type="hidden" id="txType" />
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Customer:</span>
+            <span id="txCustNameDisplay" class="font-bold text-slate-900"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Total Limit:</span>
+            <span id="txTotalLimitDisplay" class="font-semibold text-slate-800 tabular-nums"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Current Outstanding:</span>
+            <span id="txOutstandingDisplay" class="font-semibold text-rose-600 tabular-nums"></span>
+          </div>
+          <div class="flex justify-between border-t border-slate-200 pt-1">
+            <span class="text-slate-600 font-medium">Available Limit:</span>
+            <span id="txAvailableDisplay" class="font-bold text-emerald-600 tabular-nums"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (₹) *</label>
+            <input id="txAmount" type="number" min="1" step="1" required placeholder="1000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
+            <input id="txDate" type="date" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Note / Bill Details</label>
+          <input id="txNote" type="text" placeholder="e.g., Ration saman / UPI payment" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <!-- Receive Payment QR Box (shown for payment if UPI ID set) -->
+        <div id="txQrBox" class="hidden p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-center space-y-2">
+          <div class="text-xs font-bold text-indigo-900">Customer se Payment Lene ke liye QR Scan Karein</div>
+          <div id="txQrCanvas" class="inline-block bg-white p-2 rounded-lg border border-indigo-100"></div>
+          <div id="txQrUpiText" class="text-[11px] text-indigo-700 font-medium"></div>
+        </div>
+
+        <!-- Live Preview Box -->
+        <div id="txPreviewBox" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1">
+          <div class="font-semibold text-amber-900">After Transaction Preview:</div>
+          <div class="flex justify-between">
+            <span>New Outstanding:</span>
+            <span id="txNewOutstanding" class="font-bold tabular-nums">₹0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>New Available Limit:</span>
+            <span id="txNewAvailable" class="font-bold tabular-nums">₹0</span>
+          </div>
+          <div id="txCoinsPreview" class="hidden text-emerald-700 font-semibold pt-1"></div>
+          <div id="txLimitWarning" class="hidden text-rose-700 font-semibold pt-1"></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="txModal" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Cancel</button>
+          <button id="txSubmitBtn" type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg cursor-pointer">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM RESET -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 animate-fade-in">
+      <h3 class="text-base font-bold text-slate-900">Demo Data Reset Karein?</h3>
+      <p class="text-xs text-slate-600">Sabhi changes hatakar shuruati sample customers aur transactions wapas aa jayenge.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal="confirmModal" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Cancel</button>
+        <button id="btnConfirmReset" type="button" class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS (PIN LOGIN + CLOUD DATABASE) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-bold text-slate-900">Login PIN &amp; Cloud Database</h3>
+        <button data-close-modal="settingsModal" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="settingsForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Shopkeeper Login PIN (Default: 1234)</label>
+          <input id="settingShopPin" type="text" maxlength="8" placeholder="1234" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label class="inline-flex items-center gap-2 text-xs text-slate-600 mt-1.5 cursor-pointer">
+            <input id="settingRequirePin" type="checkbox" class="rounded border-slate-300 text-amber-500" />
+            <span>App kholne par Shopkeeper PIN maangein</span>
+          </label>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Shop UPI ID (Customer QR Wallet Payment ke liye)</label>
+          <input id="settingUpiId" type="text" placeholder="e.g., 9876543210@ybl ya shop@okicici" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <p class="text-[11px] text-slate-500 mt-1">UPI ID save karne par Customer App mein payment QR Code dikhne lagega.</p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Firebase Realtime Database URL (Online Sync ke liye)</label>
+          <input id="settingFirebaseUrl" type="url" placeholder="https://your-app-default-rtdb.firebaseio.com" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <p class="text-[11px] text-slate-500 mt-1">Agar khali chhodenge toh data phone mein offline save hoga. Firebase URL daalne par Shopkeeper aur Customer phone live sync honge.</p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <button type="button" id="btnSyncNow" class="px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg cursor-pointer">Sync Now</button>
+          <div class="flex items-center gap-2">
+            <button type="button" data-close-modal="settingsModal" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 text-xs font-semibold text-slate-950 bg-amber-500 hover:bg-amber-400 rounded-lg cursor-pointer">Save Settings</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SHOPKEEPER PIN LOCK OVERLAY -->
+  <div id="pinLockModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4 text-center animate-fade-in">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center">
+        <i data-lucide="lock" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-slate-900">Shopkeeper Login</h3>
+        <p class="text-xs text-slate-500 mt-0.5">SHAMA CONFECTIONERY ka PIN daalein (Default: 1234)</p>
+      </div>
+      <form id="pinUnlockForm" class="space-y-3">
+        <input id="pinUnlockInput" type="password" inputmode="numeric" placeholder="Enter PIN" class="w-full px-3 py-2.5 text-center text-lg tracking-widest border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold cursor-pointer">Unlock Shopkeeper App</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+    <span id="toastMsg">Saved!</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'coin_udhaar_app_v1';
+      const SETTINGS_KEY = 'coin_udhaar_settings_v1';
+      const TODAY = new Date().toISOString().split('T')[0];
+
+      function addDays(dateStr, days) {
+        const d = new Date(dateStr + 'T00:00:00');
+        d.setDate(d.getDate() + days);
+        return d.toISOString().split('T')[0];
+      }
+
+      function getDefaultData() {
+        return {
+          customers: [
+            {
+              id: 'c1',
+              name: 'Ramesh Kirana Store',
+              phone: '9876543210',
+              totalLimit: 25000,
+              outstanding: 12500,
+              dueDate: addDays(TODAY, 4),
+              coins: 85,
+              blocked: false,
+              lastReminded: null
+            },
+            {
+              id: 'c2',
+              name: 'Suresh Traders',
+              phone: '9811223344',
+              totalLimit: 15000,
+              outstanding: 13800,
+              dueDate: addDays(TODAY, -2),
+              coins: 40,
+              blocked: false,
+              lastReminded: null
+            },
+            {
+              id: 'c3',
+              name: 'Anita Dairy & Sweets',
+              phone: '9988776655',
+              totalLimit: 10000,
+              outstanding: 11200,
+              dueDate: addDays(TODAY, -5),
+              coins: 15,
+              blocked: false,
+              lastReminded: TODAY
+            },
+            {
+              id: 'c4',
+              name: 'Vikram Hardware',
+              phone: '9765432109',
+              totalLimit: 30000,
+              outstanding: 8000,
+              dueDate: addDays(TODAY, 10),
+              coins: 140,
+              blocked: false,
+              lastReminded: null
+            },
+            {
+              id: 'c5',
+              name: 'Mohan Electronics',
+              phone: '9123456780',
+              totalLimit: 20000,
+              outstanding: 18500,
+              dueDate: addDays(TODAY, 1),
+              coins: 25,
+              blocked: true,
+              lastReminded: null
+            }
+          ],
+          transactions: [
+            { id: 't1', customerId: 'c1', type: 'udhaar', amount: 15000, date: addDays(TODAY, -12), note: 'Grocery wholesale stock', balanceAfter: 15000, coinsEarned: 0 },
+            { id: 't2', customerId: 'c1', type: 'payment', amount: 2500, date: addDays(TODAY, -5), note: 'UPI Payment received', balanceAfter: 12500, coinsEarned: 25 },
+            { id: 't3', customerId: 'c2', type: 'udhaar', amount: 13800, date: addDays(TODAY, -18), note: 'Oil & Sugar cartons', balanceAfter: 13800, coinsEarned: 0 },
+            { id: 't4', customerId: 'c3', type: 'udhaar', amount: 11200, date: addDays(TODAY, -20), note: 'Milk & Paneer supply', balanceAfter: 11200, coinsEarned: 0 },
+            { id: 't5', customerId: 'c4', type: 'udhaar', amount: 12000, date: addDays(TODAY, -10), note: 'Pipe & fittings', balanceAfter: 12000, coinsEarned: 0 },
+            { id: 't6', customerId: 'c4', type: 'payment', amount: 4000, date: addDays(TODAY, -3), note: 'Cash payment', balanceAfter: 8000, coinsEarned: 40 },
+            { id: 't7', customerId: 'c5', type: 'udhaar', amount: 18500, date: addDays(TODAY, -14), note: 'LED & cables batch', balanceAfter: 18500, coinsEarned: 0 }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let appMode = 'shopkeeper';
+      let activeTab = 'customers';
+      let searchQuery = '';
+      let statusFilter = 'ALL';
+      let selectedLedgerCustomerId = state.customers[0] ? state.customers[0].id : '';
+      let activeCustomerAppId = '';
+      try {
+        activeCustomerAppId = localStorage.getItem('coin_logged_cust_id') || '';
+      } catch (e) {}
+      let utilizationChartInstance = null;
+      let statusChartInstance = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.customers) && Array.isArray(parsed.transactions)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return getDefaultData();
+      }
+
+      const DEFAULT_FIREBASE_URL = 'https://shama-confectionery-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const IS_CUSTOMER_ONLY_URL = (window.location.search.includes('mode=customer') || window.location.hash === '#customer');
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (!parsed.firebaseUrl) parsed.firebaseUrl = DEFAULT_FIREBASE_URL;
+            return parsed;
+          }
+        } catch (e) {}
+        return { shopPin: '1234', requirePin: true, firebaseUrl: DEFAULT_FIREBASE_URL, upiId: '' };
+      }
+
+      let settings = loadSettings();
+      let isShopUnlocked = !settings.requirePin;
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        if (settings.firebaseUrl) {
+          pushToFirebase();
+        }
+      }
+
+      async function pushToFirebase() {
+        const base = (settings.firebaseUrl || '').replace(/\/+$/, '');
+        if (!base) return;
+        try {
+          await fetch(`${base}/shama_coin_data.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+        } catch (e) {}
+      }
+
+      async function pullFromFirebase(silent) {
+        const base = (settings.firebaseUrl || '').replace(/\/+$/, '');
+        if (!base) {
+          if (!silent) showToast('Pehle Database / PIN settings mein Firebase URL daalein.');
+          return;
+        }
+        try {
+          const res = await fetch(`${base}/shama_coin_data.json`);
+          if (!res.ok) throw new Error('Network error');
+          const data = await res.json();
+          if (data && Array.isArray(data.customers)) {
+            state = {
+              customers: data.customers || [],
+              transactions: data.transactions || [],
+              shopUpiId: data.shopUpiId || ''
+            };
+            if (state.shopUpiId && !settings.upiId) {
+              settings.upiId = state.shopUpiId;
+              saveSettings();
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+            if (!silent) showToast('Cloud database se data sync ho gaya!');
+          } else {
+            await pushToFirebase();
+            if (!silent) showToast('Local data cloud database par upload ho gaya!');
+          }
+        } catch (e) {
+          if (!silent) showToast('Cloud sync failed. Firebase URL aur rules check karein.');
+        }
+      }
+
+      // Main Formula: Available Limit = Total Limit - Outstanding Balance
+      function getAvailableLimit(cust) {
+        return cust.totalLimit - cust.outstanding;
+      }
+
+      function getCustomerStatus(cust) {
+        if (cust.blocked) return 'Blocked';
+        if (cust.totalLimit <= 0) return cust.outstanding > 0 ? 'Over Limit' : 'Active';
+        if (cust.outstanding > cust.totalLimit) return 'Over Limit';
+        const ratio = cust.outstanding / cust.totalLimit;
+        if (ratio >= 0.8) return 'Near Limit';
+        return 'Active';
+      }
+
+      function getStatusBadgeClass(status) {
+        switch (status) {
+          case 'Active': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+          case 'Near Limit': return 'bg-amber-100 text-amber-800 border-amber-200';
+          case 'Over Limit': return 'bg-rose-100 text-rose-800 border-rose-200';
+          case 'Blocked': return 'bg-slate-200 text-slate-800 border-slate-300';
+          default: return 'bg-slate-100 text-slate-700';
+        }
+      }
+
+      function formatINR(num) {
+        const sign = num < 0 ? '-' : '';
+        return sign + '₹' + Math.abs(Math.round(num)).toLocaleString('en-IN');
+      }
+
+      function getDaysDiff(dateStr) {
+        if (!dateStr) return 999;
+        const d1 = new Date(TODAY + 'T00:00:00');
+        const d2 = new Date(dateStr + 'T00:00:00');
+        return Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+        document.getElementById('view-' + tab).classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isTarget = btn.getAttribute('data-tab') === tab;
+          btn.classList.toggle('border-amber-400', isTarget);
+          btn.classList.toggle('text-amber-400', isTarget);
+          btn.classList.toggle('border-transparent', !isTarget);
+          btn.classList.toggle('text-slate-300', !isTarget);
+        });
+
+        if (tab === 'ledger') renderLedger();
+        if (tab === 'reminders') renderReminders();
+        if (tab === 'reports') renderReports();
+        lucide.createIcons();
+      }
+
+      function renderKPIs() {
+        const totalLimit = state.customers.reduce((s, c) => s + c.totalLimit, 0);
+        const totalOutstanding = state.customers.reduce((s, c) => s + c.outstanding, 0);
+        const totalAvailable = totalLimit - totalOutstanding;
+        const totalCoins = state.customers.reduce((s, c) => s + c.coins, 0);
+        const overdueCount = state.customers.filter(c => c.outstanding > 0 && getDaysDiff(c.dueDate) < 0).length;
+        const utilPct = totalLimit > 0 ? Math.round((totalOutstanding / totalLimit) * 100) : 0;
+
+        document.getElementById('kpiTotalLimit').textContent = formatINR(totalLimit);
+        document.getElementById('kpiCustomerCount').textContent = `${state.customers.length} Customers`;
+        document.getElementById('kpiOutstanding').textContent = formatINR(totalOutstanding);
+        document.getElementById('kpiUtilization').textContent = `${utilPct}% limit used`;
+        document.getElementById('kpiAvailable').textContent = formatINR(totalAvailable);
+        document.getElementById('kpiAvailable').className = `text-lg sm:text-2xl font-bold tabular-nums ${totalAvailable < 0 ? 'text-rose-600' : 'text-emerald-600'}`;
+        document.getElementById('kpiCoins').textContent = totalCoins.toLocaleString('en-IN');
+        document.getElementById('kpiOverdueCount').textContent = `${overdueCount} Overdue`;
+
+        const badge = document.getElementById('reminderBadge');
+        const urgentCount = state.customers.filter(c => c.outstanding > 0 && getDaysDiff(c.dueDate) <= 3).length;
+        if (urgentCount > 0) {
+          badge.textContent = urgentCount;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      function renderCustomers() {
+        const grid = document.getElementById('customerGrid');
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = state.customers.filter(c => {
+          const status = getCustomerStatus(c);
+          const matchesSearch = c.name.toLowerCase().includes(q) || c.phone.includes(q);
+          const matchesStatus = statusFilter === 'ALL' || status === statusFilter;
+          return matchesSearch && matchesStatus;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-white rounded-xl p-8 text-center border border-slate-200 text-slate-500 text-sm">
+              Koi customer nahi mila. Filter badlein ya naya customer add karein.
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(c => {
+          const available = getAvailableLimit(c);
+          const status = getCustomerStatus(c);
+          const badgeClass = getStatusBadgeClass(status);
+          const pct = c.totalLimit > 0 ? Math.min(100, Math.max(0, Math.round((c.outstanding / c.totalLimit) * 100))) : (c.outstanding > 0 ? 100 : 0);
+          const barColor = status === 'Over Limit' || status === 'Blocked' ? 'bg-rose-500' : (status === 'Near Limit' ? 'bg-amber-500' : 'bg-emerald-500');
+          const daysDiff = getDaysDiff(c.dueDate);
+          const dueLabel = c.outstanding <= 0
+            ? '<span class="text-emerald-600">No Due</span>'
+            : (daysDiff < 0 ? `<span class="text-rose-600 font-semibold">${Math.abs(daysDiff)}d Overdue</span>` : (daysDiff <= 3 ? `<span class="text-amber-600 font-semibold">Due in ${daysDiff}d</span>` : `Due: ${c.dueDate}`));
+
+          return `
+            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(c.name)}</h3>
+                    <p class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                      <i data-lucide="phone" class="w-3 h-3"></i> ${escapeHtml(c.phone)}
+                    </p>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass} whitespace-nowrap">${status}</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 mt-3 p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-center">
+                  <div>
+                    <div class="text-[10px] uppercase text-slate-500 font-medium">Total Limit</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">${formatINR(c.totalLimit)}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] uppercase text-slate-500 font-medium">Outstanding</div>
+                    <div class="text-xs sm:text-sm font-bold text-rose-600 tabular-nums">${formatINR(c.outstanding)}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] uppercase text-slate-500 font-medium">Available</div>
+                    <div class="text-xs sm:text-sm font-bold ${available < 0 ? 'text-rose-600' : 'text-emerald-600'} tabular-nums">${formatINR(available)}</div>
+                  </div>
+                </div>
+
+                <div class="mt-2.5">
+                  <div class="flex justify-between text-[11px] text-slate-500 mb-1">
+                    <span>Limit Used: ${pct}%</span>
+                    <span>${dueLabel}</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="${barColor} h-full rounded-full transition-all" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-md border border-amber-200/70">
+                  <i data-lucide="coins" class="w-3.5 h-3.5"></i> ${c.coins} Coins
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button data-action="udhaar" data-id="${c.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">+ उधार</button>
+                  <button data-action="payment" data-id="${c.id}" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold cursor-pointer">+ Payment</button>
+                  <button data-action="ledger" data-id="${c.id}" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer" title="View Ledger">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button data-action="edit" data-id="${c.id}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer" title="Edit Customer / Limit">
+                    <i data-lucide="pencil" class="w-3 h-3"></i> Edit
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      function renderLedger() {
+        const select = document.getElementById('ledgerCustomerSelect');
+        if (state.customers.length === 0) {
+          select.innerHTML = '<option value="">No customers</option>';
+          document.getElementById('ledgerSummaryCard').innerHTML = '<p class="text-sm text-slate-500">Pehle ek customer add karein.</p>';
+          document.getElementById('ledgerTableBody').innerHTML = '';
+          return;
+        }
+
+        if (!state.customers.some(c => c.id === selectedLedgerCustomerId)) {
+          selectedLedgerCustomerId = state.customers[0].id;
+        }
+
+        select.innerHTML = state.customers.map(c =>
+          `<option value="${c.id}" ${c.id === selectedLedgerCustomerId ? 'selected' : ''}>${escapeHtml(c.name)} (${formatINR(c.outstanding)} due)</option>`
+        ).join('');
+
+        const cust = state.customers.find(c => c.id === selectedLedgerCustomerId);
+        const available = getAvailableLimit(cust);
+        const status = getCustomerStatus(cust);
+        const badgeClass = getStatusBadgeClass(status);
+
+        document.getElementById('ledgerSummaryCard').innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-lg font-bold text-slate-900">${escapeHtml(cust.name)}</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass}">${status}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Phone: ${escapeHtml(cust.phone)} • Due Date: ${cust.dueDate || 'Not set'} • Coins: <strong class="text-amber-600">${cust.coins}</strong></p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 text-right">
+              <div>
+                <div class="text-[11px] text-slate-500">Total Limit</div>
+                <div class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">${formatINR(cust.totalLimit)}</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500">Outstanding</div>
+                <div class="text-sm sm:text-base font-bold text-rose-600 tabular-nums">${formatINR(cust.outstanding)}</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500">Available Limit</div>
+                <div class="text-sm sm:text-base font-bold ${available < 0 ? 'text-rose-600' : 'text-emerald-600'} tabular-nums">${formatINR(available)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const txs = state.transactions
+          .filter(t => t.customerId === cust.id)
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        document.getElementById('ledgerTxCount').textContent = `${txs.length} entries`;
+
+        if (txs.length === 0) {
+          document.getElementById('ledgerTableBody').innerHTML = `
+            <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500 text-sm">Abhi tak koi transaction nahi hai.</td></tr>
+          `;
+          return;
+        }
+
+        document.getElementById('ledgerTableBody').innerHTML = txs.map(t => {
+          const isUdhaar = t.type === 'udhaar';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${t.date}</td>
+              <td class="px-4 py-3">
+                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold ${isUdhaar ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'} mr-1.5">
+                  ${isUdhaar ? 'उधार' : 'Payment'}
+                </span>
+                <span class="text-slate-800 text-xs sm:text-sm">${escapeHtml(t.note || '-')}</span>
+              </td>
+              <td class="px-4 py-3 text-right font-semibold text-rose-600 tabular-nums">${isUdhaar ? formatINR(t.amount) : '—'}</td>
+              <td class="px-4 py-3 text-right font-semibold text-emerald-600 tabular-nums">${!isUdhaar ? formatINR(t.amount) : '—'}</td>
+              <td class="px-4 py-3 text-right font-bold text-slate-900 tabular-nums">${formatINR(t.balanceAfter)}</td>
+              <td class="px-4 py-3 text-right text-xs font-semibold text-amber-600 tabular-nums">${t.coinsEarned > 0 ? '+' + t.coinsEarned : '—'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderReminders() {
+        const container = document.getElementById('remindersList');
+        const dueCustomers = state.customers
+          .filter(c => c.outstanding > 0)
+          .sort((a, b) => getDaysDiff(a.dueDate) - getDaysDiff(b.dueDate));
+
+        if (dueCustomers.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full bg-white rounded-xl p-8 text-center border border-slate-200 text-slate-500 text-sm">
+              Sabhi customers ka hisaab clear hai! Koi pending reminder nahi hai.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = dueCustomers.map(c => {
+          const daysDiff = getDaysDiff(c.dueDate);
+          const available = getAvailableLimit(c);
+          let urgencyBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">Upcoming</span>';
+          if (daysDiff < 0) {
+            urgencyBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700">${Math.abs(daysDiff)} Days Overdue</span>`;
+          } else if (daysDiff <= 3) {
+            urgencyBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700">Due in ${daysDiff} Days</span>`;
+          }
+
+          const messageText = `Namaste ${c.name} ji, SHAMA CONFECTIONERY (COIN Khata) reminder: Aapka total udhaar balance ${formatINR(c.outstanding)} hai (Due Date: ${c.dueDate}). Aapki current available limit ${formatINR(available)} hai. Kripya samay par payment karke extra COIN rewards paayein!`;
+
+          return `
+            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(c.name)}</h3>
+                  <p class="text-xs text-slate-500">Phone: ${escapeHtml(c.phone)} • Due: ${c.dueDate}</p>
+                </div>
+                ${urgencyBadge}
+              </div>
+
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                ${escapeHtml(messageText)}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-500">
+                  ${c.lastReminded ? `Last reminded: ${c.lastReminded}` : 'Not reminded yet'}
+                </span>
+                <div class="flex items-center gap-2">
+                  <button data-remind-copy="${c.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Message
+                  </button>
+                  <button data-action="payment" data-id="${c.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i> Record Payment
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      function renderReports() {
+        const tbody = document.getElementById('reportsTableBody');
+        const sorted = [...state.customers].sort((a, b) => b.coins - a.coins);
+
+        tbody.innerHTML = sorted.map(c => {
+          const available = getAvailableLimit(c);
+          const status = getCustomerStatus(c);
+          const badgeClass = getStatusBadgeClass(status);
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(c.name)}</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">${status}</span></td>
+              <td class="px-4 py-3 text-right tabular-nums">${formatINR(c.totalLimit)}</td>
+              <td class="px-4 py-3 text-right font-semibold text-rose-600 tabular-nums">${formatINR(c.outstanding)}</td>
+              <td class="px-4 py-3 text-right font-semibold ${available < 0 ? 'text-rose-600' : 'text-emerald-600'} tabular-nums">${formatINR(available)}</td>
+              <td class="px-4 py-3 text-right font-bold text-amber-600 tabular-nums">${c.coins}</td>
+              <td class="px-4 py-3 text-right">
+                <button data-redeem="${c.id}" ${c.coins <= 0 || c.outstanding <= 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded-md text-xs font-semibold ${c.coins > 0 && c.outstanding > 0 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                  Redeem Coins
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Chart 1: Utilization
+        const topCusts = [...state.customers].slice(0, 6);
+        const ctx1 = document.getElementById('utilizationChart').getContext('2d');
+        if (utilizationChartInstance) utilizationChartInstance.destroy();
+        utilizationChartInstance = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: topCusts.map(c => c.name.split(' ').slice(0, 2).join(' ')),
+            datasets: [
+              {
+                label: 'Outstanding (₹)',
+                data: topCusts.map(c => c.outstanding),
+                backgroundColor: '#f43f5e',
+                borderRadius: 6
+              },
+              {
+                label: 'Available Limit (₹)',
+                data: topCusts.map(c => Math.max(0, getAvailableLimit(c))),
+                backgroundColor: '#10b981',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true },
+              y: { stacked: true, beginAtZero: true }
+            }
+          }
+        });
+
+        // Chart 2: Status Breakdown
+        const statusCounts = { 'Active': 0, 'Near Limit': 0, 'Over Limit': 0, 'Blocked': 0 };
+        state.customers.forEach(c => {
+          const st = getCustomerStatus(c);
+          statusCounts[st] = (statusCounts[st] || 0) + 1;
+        });
+
+        const ctx2 = document.getElementById('statusChart').getContext('2d');
+        if (statusChartInstance) statusChartInstance.destroy();
+        statusChartInstance = new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(statusCounts),
+            datasets: [{
+              data: Object.values(statusCounts),
+              backgroundColor: ['#10b981', '#f59e0b', '#f43f5e', '#64748b'],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+      }
+
+      function switchAppMode(mode) {
+        appMode = mode;
+        const isShop = mode === 'shopkeeper';
+        document.getElementById('shopkeeperAppWrapper').classList.toggle('hidden', !isShop);
+        document.getElementById('shopkeeperNav').classList.toggle('hidden', !isShop);
+        document.getElementById('btnAddCustomerTop').classList.toggle('hidden', !isShop);
+        document.getElementById('customerAppWrapper').classList.toggle('hidden', isShop);
+
+        document.querySelectorAll('.app-mode-btn').forEach(btn => {
+          const active = btn.getAttribute('data-app-mode') === mode;
+          btn.className = active
+            ? 'app-mode-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-500 text-slate-950 transition cursor-pointer'
+            : 'app-mode-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        });
+
+        renderAll();
+        lucide.createIcons();
+      }
+
+      function renderCustomerApp() {
+        const select = document.getElementById('customerAppSelect');
+        const loginCard = document.getElementById('custLoginCard');
+        const loggedInContent = document.getElementById('custLoggedInContent');
+        const demoBox = document.getElementById('custDemoSwitchBox');
+        if (demoBox) demoBox.classList.toggle('hidden', IS_CUSTOMER_ONLY_URL);
+
+        select.innerHTML = '<option value="">-- Preview ke liye chunein --</option>' + state.customers.map(c => {
+          const availCoins = Math.max(0, getAvailableLimit(c));
+          return `<option value="${c.id}" ${c.id === activeCustomerAppId ? 'selected' : ''}>${escapeHtml(c.name)} (${c.phone} • ${availCoins.toLocaleString('en-IN')} Coins)</option>`;
+        }).join('');
+
+        const isValidLogged = activeCustomerAppId && state.customers.some(c => c.id === activeCustomerAppId);
+        if (!isValidLogged) {
+          loginCard.classList.remove('hidden');
+          loggedInContent.classList.add('hidden');
+          return;
+        }
+
+        loginCard.classList.add('hidden');
+        loggedInContent.classList.remove('hidden');
+
+        const c = state.customers.find(x => x.id === activeCustomerAppId);
+        const available = getAvailableLimit(c);
+        const availCoins = Math.max(0, available);
+        const status = getCustomerStatus(c);
+        const badgeClass = getStatusBadgeClass(status);
+        const pct = c.totalLimit > 0 ? Math.min(100, Math.max(0, Math.round((c.outstanding / c.totalLimit) * 100))) : (c.outstanding > 0 ? 100 : 0);
+        const barColor = status === 'Over Limit' || status === 'Blocked' ? 'bg-rose-500' : (status === 'Near Limit' ? 'bg-amber-500' : 'bg-emerald-500');
+        const daysDiff = getDaysDiff(c.dueDate);
+        const dueAlert = c.outstanding <= 0
+          ? '<span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg text-xs font-semibold">Sabhi dues clear hain!</span>'
+          : (daysDiff < 0
+            ? `<span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg text-xs font-semibold">${Math.abs(daysDiff)} din overdue (${c.dueDate})</span>`
+            : `<span class="text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg text-xs font-semibold">Due Date: ${c.dueDate}</span>`);
+
+        document.getElementById('custAppOverviewCard').innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900">${escapeHtml(c.name)}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass}">${status}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Registered Mobile: ${escapeHtml(c.phone)} • Bonus Rewards: <strong class="text-amber-600">${c.coins}</strong></p>
+            </div>
+            ${dueAlert}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-medium">Total Coins Limit</div>
+              <div class="text-xl font-bold text-slate-900 tabular-nums mt-0.5">${c.totalLimit.toLocaleString('en-IN')} Coins</div>
+              <div class="text-[11px] text-slate-400">(${formatINR(c.totalLimit)})</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+              <div class="text-xs text-rose-700 font-medium">Used / Outstanding</div>
+              <div class="text-xl font-bold text-rose-600 tabular-nums mt-0.5">${formatINR(c.outstanding)}</div>
+              <div class="text-[11px] text-rose-500">${c.outstanding.toLocaleString('en-IN')} Coins spent</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+              <div class="text-xs text-amber-800 font-medium">Available Shopping Coins</div>
+              <div class="text-xl font-extrabold ${available < 0 ? 'text-rose-600' : 'text-emerald-600'} tabular-nums mt-0.5">${availCoins.toLocaleString('en-IN')} Coins</div>
+              <div class="text-[11px] text-slate-500">Available Limit: ${formatINR(available)}</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-600 mb-1.5">
+              <span>Limit Used: <strong>${pct}%</strong></span>
+              <span class="text-slate-400">Available Coins = Total Limit − Outstanding</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('custAppCoinBalance').textContent = `${availCoins.toLocaleString('en-IN')} Coins`;
+        document.getElementById('btnCustShopSubmit').disabled = c.blocked || availCoins <= 0;
+        updateShopPreview();
+
+        const txs = state.transactions
+          .filter(t => t.customerId === c.id)
+          .sort((a, b) => b.date.localeCompare(a.date));
+        document.getElementById('custAppTxCount').textContent = `${txs.length} entries`;
+
+        if (txs.length === 0) {
+          document.getElementById('custAppLedgerBody').innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500 text-sm">Abhi koi transaction nahi hai.</td></tr>';
+        } else {
+          document.getElementById('custAppLedgerBody').innerHTML = txs.map(t => {
+            const isUdhaar = t.type === 'udhaar';
+            return `
+              <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${t.date}</td>
+                <td class="px-4 py-3">
+                  <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold ${isUdhaar ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'} mr-1.5">${isUdhaar ? 'Shopping (-Coins)' : 'Payment (+Coins)'}</span>
+                  <span class="text-slate-800 text-xs sm:text-sm">${escapeHtml(t.note || '-')}</span>
+                </td>
+                <td class="px-4 py-3 text-right font-semibold text-rose-600 tabular-nums">${isUdhaar ? formatINR(t.amount) : '—'}</td>
+                <td class="px-4 py-3 text-right font-semibold text-emerald-600 tabular-nums">${!isUdhaar ? formatINR(t.amount) : '—'}</td>
+                <td class="px-4 py-3 text-right font-bold text-slate-900 tabular-nums">${formatINR(t.balanceAfter)}</td>
+                <td class="px-4 py-3 text-right text-xs font-semibold ${isUdhaar ? 'text-rose-600' : 'text-emerald-600'} tabular-nums">${isUdhaar ? '-' + t.amount.toLocaleString('en-IN') : '+' + t.amount.toLocaleString('en-IN')}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      function updateShopPreview() {
+        const c = state.customers.find(x => x.id === activeCustomerAppId);
+        if (!c) return;
+        const availCoins = Math.max(0, getAvailableLimit(c));
+        const amt = Math.max(0, Math.floor(Number(document.getElementById('custShopAmount').value) || 0));
+        const newOut = c.outstanding + amt;
+        const newCoins = c.totalLimit - newOut;
+
+        document.getElementById('custShopCoinsUsed').textContent = `${amt.toLocaleString('en-IN')} Coins`;
+        document.getElementById('custShopNewCoins').textContent = `${newCoins.toLocaleString('en-IN')} Coins`;
+        document.getElementById('custShopNewCoins').className = `font-bold tabular-nums ${newCoins < 0 ? 'text-rose-600' : 'text-emerald-600'}`;
+        document.getElementById('custShopNewOut').textContent = formatINR(newOut);
+      }
+
+
+
+      function renderAll() {
+        renderKPIs();
+        renderCustomers();
+        if (activeTab === 'ledger') renderLedger();
+        if (activeTab === 'reminders') renderReminders();
+        if (activeTab === 'reports') renderReports();
+        if (appMode === 'customer') renderCustomerApp();
+      }
+
+      function openCustomerModal(customerId) {
+        const form = document.getElementById('customerForm');
+        form.reset();
+        if (customerId) {
+          const c = state.customers.find(x => x.id === customerId);
+          document.getElementById('customerModalTitle').textContent = 'Customer Details Edit Karein';
+          document.getElementById('editCustomerId').value = c.id;
+          document.getElementById('custName').value = c.name;
+          document.getElementById('custPhone').value = c.phone;
+          document.getElementById('custLimit').value = c.totalLimit;
+          document.getElementById('custDueDate').value = c.dueDate || TODAY;
+          document.getElementById('custPin').value = c.pin || '0000';
+          document.getElementById('custBlocked').checked = !!c.blocked;
+          document.getElementById('openingBalanceGroup').classList.add('hidden');
+          document.getElementById('btnDeleteCustomer').classList.remove('hidden');
+        } else {
+          document.getElementById('customerModalTitle').textContent = 'New Customer Add Karein';
+          document.getElementById('editCustomerId').value = '';
+          document.getElementById('custDueDate').value = addDays(TODAY, 15);
+          document.getElementById('custPin').value = '0000';
+          document.getElementById('openingBalanceGroup').classList.remove('hidden');
+          document.getElementById('btnDeleteCustomer').classList.add('hidden');
+        }
+        openModal('customerModal');
+      }
+
+      function openTxModal(customerId, type) {
+        const c = state.customers.find(x => x.id === customerId);
+        if (!c) return;
+        if (type === 'udhaar' && c.blocked) {
+          showToast('Customer blocked hai! Udhaar dene ke liye pehle unblock karein.');
+          return;
+        }
+        document.getElementById('txForm').reset();
+        document.getElementById('txCustomerId').value = c.id;
+        document.getElementById('txType').value = type;
+        document.getElementById('txDate').value = TODAY;
+        document.getElementById('txModalTitle').textContent = type === 'udhaar' ? 'उधार दें (Add Credit)' : 'Payment लें (Receive Payment)';
+        document.getElementById('txCustNameDisplay').textContent = c.name;
+        document.getElementById('txTotalLimitDisplay').textContent = formatINR(c.totalLimit);
+        document.getElementById('txOutstandingDisplay').textContent = formatINR(c.outstanding);
+        document.getElementById('txAvailableDisplay').textContent = formatINR(getAvailableLimit(c));
+
+        const submitBtn = document.getElementById('txSubmitBtn');
+        submitBtn.className = type === 'udhaar'
+          ? 'px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer'
+          : 'px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg cursor-pointer';
+        submitBtn.textContent = type === 'udhaar' ? 'Add Udhaar' : 'Save Payment';
+
+        updateTxPreview();
+        openModal('txModal');
+      }
+
+      function updateTxPreview() {
+        const cid = document.getElementById('txCustomerId').value;
+        const type = document.getElementById('txType').value;
+        const amt = Math.max(0, Number(document.getElementById('txAmount').value) || 0);
+        const c = state.customers.find(x => x.id === cid);
+        if (!c) return;
+
+        const newOutstanding = type === 'udhaar' ? c.outstanding + amt : Math.max(0, c.outstanding - amt);
+        const newAvailable = c.totalLimit - newOutstanding;
+
+        document.getElementById('txNewOutstanding').textContent = formatINR(newOutstanding);
+        document.getElementById('txNewAvailable').textContent = formatINR(newAvailable);
+        document.getElementById('txNewAvailable').className = `font-bold tabular-nums ${newAvailable < 0 ? 'text-rose-600' : 'text-emerald-600'}`;
+
+        const warnEl = document.getElementById('txLimitWarning');
+        const coinsEl = document.getElementById('txCoinsPreview');
+
+        if (type === 'udhaar' && newAvailable < 0) {
+          warnEl.textContent = `Warning: Limit ${formatINR(Math.abs(newAvailable))} se cross ho rahi hai (Over Limit)!`;
+          warnEl.classList.remove('hidden');
+        } else {
+          warnEl.classList.add('hidden');
+        }
+
+        if (type === 'payment' && amt > 0) {
+          const isTimely = getDaysDiff(c.dueDate) >= 0;
+          const earned = isTimely ? Math.floor(amt / 100) : Math.floor(amt / 200);
+          coinsEl.textContent = `+${earned} COIN rewards milenge (${isTimely ? 'Timely Payment Bonus' : 'Standard Rate'})`;
+          coinsEl.classList.remove('hidden');
+        } else {
+          coinsEl.classList.add('hidden');
+        }
+
+        const qrBox = document.getElementById('txQrBox');
+        const qrCanvas = document.getElementById('txQrCanvas');
+        const upi = (state.shopUpiId || settings.upiId || '').trim();
+        if (type === 'payment' && upi && typeof QRCode !== 'undefined') {
+          qrBox.classList.remove('hidden');
+          qrCanvas.innerHTML = '';
+          const payAmt = amt > 0 ? amt : Math.max(0, c.outstanding);
+          const upiUri = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent('SHAMA CONFECTIONERY')}&am=${payAmt}&cu=INR`;
+          new QRCode(qrCanvas, { text: upiUri, width: 132, height: 132 });
+          document.getElementById('txQrUpiText').textContent = `UPI: ${upi} • Amount: ${formatINR(payAmt)}`;
+        } else {
+          qrBox.classList.add('hidden');
+        }
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Reminder message copied!')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Reminder message copied!');
+        } catch (e) {
+          showToast('Copy failed.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function exportCsv() {
+        const headers = ['Customer Name', 'Phone', 'Status', 'Total Limit', 'Outstanding Balance', 'Available Limit', 'Coins', 'Due Date'];
+        const rows = state.customers.map(c => [
+          `"${c.name.replace(/"/g, '""')}"`,
+          c.phone,
+          getCustomerStatus(c),
+          c.totalLimit,
+          c.outstanding,
+          getAvailableLimit(c),
+          c.coins,
+          c.dueDate || ''
+        ]);
+        const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `COIN-udhaar-report-${TODAY}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV Report downloaded!');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCustomers();
+      });
+
+      document.querySelectorAll('.status-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          statusFilter = btn.getAttribute('data-status');
+          document.querySelectorAll('.status-filter').forEach(b => {
+            const active = b.getAttribute('data-status') === statusFilter;
+            b.className = active
+              ? 'status-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer'
+              : 'status-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+          });
+          renderCustomers();
+        });
+      });
+
+      document.getElementById('btnAddCustomerTop').addEventListener('click', () => openCustomerModal(null));
+
+      document.getElementById('ledgerCustomerSelect').addEventListener('change', (e) => {
+        selectedLedgerCustomerId = e.target.value;
+        renderLedger();
+      });
+
+      document.getElementById('btnLedgerGiveUdhaar').addEventListener('click', () => {
+        if (selectedLedgerCustomerId) openTxModal(selectedLedgerCustomerId, 'udhaar');
+      });
+
+      document.getElementById('btnLedgerTakePayment').addEventListener('click', () => {
+        if (selectedLedgerCustomerId) openTxModal(selectedLedgerCustomerId, 'payment');
+      });
+
+      document.getElementById('txAmount').addEventListener('input', updateTxPreview);
+
+      document.getElementById('customerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editCustomerId').value;
+        const name = document.getElementById('custName').value.trim();
+        const phone = document.getElementById('custPhone').value.trim();
+        const totalLimit = Math.max(0, Number(document.getElementById('custLimit').value) || 0);
+        const dueDate = document.getElementById('custDueDate').value || addDays(TODAY, 15);
+        const pin = document.getElementById('custPin').value.trim() || '0000';
+        const blocked = document.getElementById('custBlocked').checked;
+
+        if (editId) {
+          const c = state.customers.find(x => x.id === editId);
+          if (c) {
+            c.name = name;
+            c.phone = phone;
+            c.totalLimit = totalLimit;
+            c.dueDate = dueDate;
+            c.pin = pin;
+            c.blocked = blocked;
+          }
+          showToast('Customer updated!');
+        } else {
+          const opening = Math.max(0, Number(document.getElementById('custOpening').value) || 0);
+          const newId = 'c_' + Date.now();
+          state.customers.unshift({
+            id: newId,
+            name,
+            phone,
+            totalLimit,
+            outstanding: opening,
+            dueDate,
+            pin,
+            coins: 0,
+            blocked,
+            lastReminded: null
+          });
+          if (opening > 0) {
+            state.transactions.push({
+              id: 't_' + Date.now(),
+              customerId: newId,
+              type: 'udhaar',
+              amount: opening,
+              date: TODAY,
+              note: 'Opening Balance',
+              balanceAfter: opening,
+              coinsEarned: 0
+            });
+          }
+          selectedLedgerCustomerId = newId;
+          showToast('New customer added!');
+        }
+        saveState();
+        closeModal('customerModal');
+        renderAll();
+      });
+
+      document.getElementById('txForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cid = document.getElementById('txCustomerId').value;
+        const type = document.getElementById('txType').value;
+        const amt = Math.max(1, Number(document.getElementById('txAmount').value) || 0);
+        const date = document.getElementById('txDate').value || TODAY;
+        const note = document.getElementById('txNote').value.trim() || (type === 'udhaar' ? 'Credit Given' : 'Payment Received');
+
+        const c = state.customers.find(x => x.id === cid);
+        if (!c) return;
+
+        let coinsEarned = 0;
+        if (type === 'udhaar') {
+          c.outstanding += amt;
+        } else {
+          const paidAmt = Math.min(amt, c.outstanding);
+          c.outstanding = Math.max(0, c.outstanding - amt);
+          const isTimely = getDaysDiff(c.dueDate) >= 0;
+          coinsEarned = isTimely ? Math.floor(amt / 100) : Math.floor(amt / 200);
+          c.coins += coinsEarned;
+          if (c.outstanding === 0) {
+            c.dueDate = addDays(TODAY, 15);
+          }
+        }
+
+        state.transactions.push({
+          id: 't_' + Date.now(),
+          customerId: c.id,
+          type,
+          amount: amt,
+          date,
+          note,
+          balanceAfter: c.outstanding,
+          coinsEarned
+        });
+
+        saveState();
+        closeModal('txModal');
+        renderAll();
+        showToast(type === 'udhaar' ? `${formatINR(amt)} उधार recorded!` : `${formatINR(amt)} payment saved (+${coinsEarned} Coins)!`);
+      });
+
+      // Delegated clicks for cards, reminders, reports
+      document.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          closeModal(closeBtn.getAttribute('data-close-modal'));
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+          const action = actionBtn.getAttribute('data-action');
+          const id = actionBtn.getAttribute('data-id');
+          if (action === 'udhaar') openTxModal(id, 'udhaar');
+          if (action === 'payment') openTxModal(id, 'payment');
+          if (action === 'edit') openCustomerModal(id);
+          if (action === 'ledger') {
+            selectedLedgerCustomerId = id;
+            switchTab('ledger');
+          }
+          return;
+        }
+
+        const copyBtn = e.target.closest('[data-remind-copy]');
+        if (copyBtn) {
+          const id = copyBtn.getAttribute('data-remind-copy');
+          const c = state.customers.find(x => x.id === id);
+          if (c) {
+            const msg = `Namaste ${c.name} ji, SHAMA CONFECTIONERY (COIN Khata) reminder: Aapka total udhaar balance ${formatINR(c.outstanding)} hai (Due Date: ${c.dueDate}). Aapki current available limit ${formatINR(getAvailableLimit(c))} hai. Kripya samay par payment karke extra COIN rewards paayein!`;
+            c.lastReminded = TODAY;
+            saveState();
+            copyText(msg);
+            renderReminders();
+          }
+          return;
+        }
+
+        const redeemBtn = e.target.closest('[data-redeem]');
+        if (redeemBtn && !redeemBtn.disabled) {
+          const id = redeemBtn.getAttribute('data-redeem');
+          const c = state.customers.find(x => x.id === id);
+          if (c && c.coins > 0 && c.outstanding > 0) {
+            const discount = Math.min(c.coins, c.outstanding);
+            c.coins -= discount;
+            c.outstanding -= discount;
+            state.transactions.push({
+              id: 't_' + Date.now(),
+              customerId: c.id,
+              type: 'payment',
+              amount: discount,
+              date: TODAY,
+              note: `Redeemed ${discount} COINs`,
+              balanceAfter: c.outstanding,
+              coinsEarned: 0
+            });
+            saveState();
+            renderAll();
+            showToast(`${discount} Coins redeemed (${formatINR(discount)} off)!`);
+          }
+        }
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+      document.getElementById('btnResetDemo').addEventListener('click', () => openModal('confirmModal'));
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        state = getDefaultData();
+        selectedLedgerCustomerId = state.customers[0].id;
+        saveState();
+        closeModal('confirmModal');
+        renderAll();
+        showToast('Demo data reset ho gaya!');
+      });
+
+      // Customer App Event Listeners
+      document.querySelectorAll('.app-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchAppMode(btn.getAttribute('data-app-mode')));
+      });
+
+      document.getElementById('customerAppSelect').addEventListener('change', (e) => {
+        activeCustomerAppId = e.target.value;
+        try { localStorage.setItem('coin_logged_cust_id', activeCustomerAppId); } catch (err) {}
+        document.getElementById('custShopAmount').value = '';
+        document.getElementById('custShopNote').value = '';
+        renderCustomerApp();
+      });
+
+      document.getElementById('custLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('custLoginPhone').value.trim();
+        const pin = document.getElementById('custLoginPin').value.trim();
+        if (settings.firebaseUrl) {
+          await pullFromFirebase(true);
+        }
+        const match = state.customers.find(c => c.phone.trim() === phone && (c.pin || '0000') === pin);
+        if (!match) {
+          showToast('Mobile number ya PIN galat hai! Shopkeeper se apna PIN poochhein.');
+          return;
+        }
+        activeCustomerAppId = match.id;
+        try { localStorage.setItem('coin_logged_cust_id', activeCustomerAppId); } catch (err) {}
+        document.getElementById('custLoginForm').reset();
+        renderCustomerApp();
+        showToast(`Welcome ${match.name}!`);
+      });
+
+      document.getElementById('btnCustLogout').addEventListener('click', () => {
+        activeCustomerAppId = '';
+        try { localStorage.removeItem('coin_logged_cust_id'); } catch (err) {}
+        renderCustomerApp();
+        showToast('Logged out!');
+      });
+
+      document.getElementById('btnCustRefresh').addEventListener('click', () => {
+        pullFromFirebase(false);
+      });
+
+      document.getElementById('custShopAmount').addEventListener('input', updateShopPreview);
+
+      document.getElementById('custCoinShopForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const c = state.customers.find(x => x.id === activeCustomerAppId);
+        if (!c) return;
+        if (c.blocked) {
+          showToast('Account blocked hai! Shopkeeper se contact karein.');
+          return;
+        }
+        const availCoins = Math.max(0, getAvailableLimit(c));
+        const amt = Math.floor(Number(document.getElementById('custShopAmount').value) || 0);
+        const note = document.getElementById('custShopNote').value.trim() || 'Coin Shopping';
+        if (amt <= 0) {
+          showToast('Sahi shopping amount daalein.');
+          return;
+        }
+        if (amt > availCoins) {
+          showToast(`Insufficient Coins! Aapke paas sirf ${availCoins.toLocaleString('en-IN')} Coins available hain.`);
+          return;
+        }
+        c.outstanding += amt;
+        state.transactions.push({
+          id: 't_' + Date.now(),
+          customerId: c.id,
+          type: 'udhaar',
+          amount: amt,
+          date: TODAY,
+          note: `${note} (${amt} Coins spent)`,
+          balanceAfter: c.outstanding,
+          coinsEarned: 0
+        });
+        saveState();
+        document.getElementById('custShopAmount').value = '';
+        document.getElementById('custShopNote').value = '';
+        renderAll();
+        showToast(`${amt.toLocaleString('en-IN')} Coins se shopping ho gayi! Remaining: ${getAvailableLimit(c).toLocaleString('en-IN')} Coins`);
+      });
+
+
+
+      document.getElementById('btnLedgerEditCustomer').addEventListener('click', () => {
+        if (selectedLedgerCustomerId) openCustomerModal(selectedLedgerCustomerId);
+      });
+
+      document.getElementById('btnDeleteCustomer').addEventListener('click', () => {
+        const editId = document.getElementById('editCustomerId').value;
+        if (!editId) return;
+        state.customers = state.customers.filter(c => c.id !== editId);
+        state.transactions = state.transactions.filter(t => t.customerId !== editId);
+        if (selectedLedgerCustomerId === editId) {
+          selectedLedgerCustomerId = state.customers[0] ? state.customers[0].id : '';
+        }
+        if (activeCustomerAppId === editId) {
+          activeCustomerAppId = state.customers[0] ? state.customers[0].id : '';
+        }
+        saveState();
+        closeModal('customerModal');
+        renderAll();
+        showToast('Customer deleted!');
+      });
+
+      document.getElementById('btnOpenSettings').addEventListener('click', () => {
+        document.getElementById('settingShopPin').value = settings.shopPin || '1234';
+        document.getElementById('settingRequirePin').checked = !!settings.requirePin;
+        document.getElementById('settingUpiId').value = state.shopUpiId || settings.upiId || '';
+        document.getElementById('settingFirebaseUrl').value = settings.firebaseUrl || '';
+        openModal('settingsModal');
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        settings.shopPin = document.getElementById('settingShopPin').value.trim() || '1234';
+        settings.requirePin = document.getElementById('settingRequirePin').checked;
+        settings.upiId = document.getElementById('settingUpiId').value.trim();
+        state.shopUpiId = settings.upiId;
+        settings.firebaseUrl = document.getElementById('settingFirebaseUrl').value.trim();
+        saveSettings();
+        saveState();
+        closeModal('settingsModal');
+        if (settings.firebaseUrl) {
+          pullFromFirebase(false);
+        } else {
+          showToast('Settings saved!');
+        }
+      });
+
+      document.getElementById('btnSyncNow').addEventListener('click', () => {
+        settings.firebaseUrl = document.getElementById('settingFirebaseUrl').value.trim();
+        saveSettings();
+        pullFromFirebase(false);
+      });
+
+      document.getElementById('pinUnlockForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('pinUnlockInput').value.trim();
+        if (entered === (settings.shopPin || '1234')) {
+          isShopUnlocked = true;
+          document.getElementById('pinUnlockInput').value = '';
+          closeModal('pinLockModal');
+          showToast('Shopkeeper App unlocked!');
+        } else {
+          showToast('Galat PIN! Dobara try karein.');
+        }
+      });
+
+      // Init
+      if (IS_CUSTOMER_ONLY_URL) {
+        document.getElementById('modeShopkeeperBtn').classList.add('hidden');
+        document.getElementById('btnOpenSettings').classList.add('hidden');
+        document.getElementById('btnResetDemo').classList.add('hidden');
+        switchAppMode('customer');
+      } else {
+        renderAll();
+      }
+      if (settings.firebaseUrl) {
+        pullFromFirebase(true);
+      }
+      if (!IS_CUSTOMER_ONLY_URL && settings.requirePin && !isShopUnlocked) {
+        openModal('pinLockModal');
+      }
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
