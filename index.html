@@ -145,13 +145,12 @@
       <form id="adminLoginForm" class="hidden space-y-3">
         <div>
           <label for="adminLoginPin" class="block text-xs font-semibold text-slate-700 mb-1">Admin / Shopkeeper PIN *</label>
-          <input id="adminLoginPin" type="password" inputmode="numeric" required placeholder="Default PIN: 1234" class="w-full px-3 py-2.5 text-center text-lg tracking-widest border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <input id="adminLoginPin" type="password" inputmode="numeric" required placeholder="Enter Admin PIN" class="w-full px-3 py-2.5 text-center text-lg tracking-widest border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer">
           Unlock Admin Dashboard
         </button>
-        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-          <span>Default PIN: <strong>1234</strong></span>
+        <div class="flex items-center justify-end text-[11px] text-slate-500 pt-1">
           <button id="btnForgotAdminPin" type="button" class="text-amber-700 hover:text-amber-900 font-semibold underline cursor-pointer">PIN Bhool Gaye?</button>
         </div>
       </form>
@@ -751,13 +750,12 @@
       </div>
       <form id="forgotPinForm" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Shopkeeper Mobile Number ya Master Code *</label>
-          <input id="recoverVerifyInput" type="text" required placeholder="Apna saved Mobile No. ya SHAMA2026" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <p class="text-[11px] text-slate-500 mt-1">Agar mobile save nahi hai toh Master Code <strong>SHAMA2026</strong> daalein.</p>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Master Recovery Code *</label>
+          <input id="recoverMasterInput" type="password" inputmode="numeric" required placeholder="Enter Master Code" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Naya Admin PIN Set Karein *</label>
-          <input id="recoverNewPin" type="text" maxlength="8" required placeholder="e.g., 4567" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <input id="recoverNewPin" type="password" inputmode="numeric" maxlength="8" required placeholder="New 4-8 digit PIN" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
           <button type="button" data-close-modal="forgotPinModal" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Cancel</button>
@@ -1422,7 +1420,7 @@
         const parts = [];
         if (reg) parts.push(`Reg No: ${reg}`);
         if (email) parts.push(`Email: ${email}`);
-        if (parts.length > 0) {
+        if (parts.length > 0 && session.role !== 'none') {
           metaEl.textContent = parts.join(' • ');
           metaEl.classList.remove('hidden');
         } else {
@@ -1614,13 +1612,10 @@
       document.getElementById('forgotPinForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         await pullFromFirebase(true);
-        const verifyVal = document.getElementById('recoverVerifyInput').value.trim();
+        const masterVal = document.getElementById('recoverMasterInput').value.trim();
         const newPin = document.getElementById('recoverNewPin').value.trim();
-        const savedPhone = (state.shopPhone || settings.shopPhone || '').replace(/\D/g, '').slice(-10);
-        const verifyDigits = verifyVal.replace(/\D/g, '').slice(-10);
-        const isMatch = (savedPhone.length >= 10 && verifyDigits === savedPhone) || verifyVal.toUpperCase() === 'SHAMA2026';
-        if (!isMatch) {
-          showToast('Galat Mobile Number ya Master Code!');
+        if (masterVal !== '904558') {
+          showToast('Galat Master Code!');
           return;
         }
         if (newPin.length < 4) {
